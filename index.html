@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Русско-Турецко-Черкесский словарь</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container" id="app">
+        <!-- ЭКРАН 1: АВТОРИЗАЦИЯ / ВХОД -->
+        <div class="screen" id="screen-auth">
+            <div class="screen-content">
+                <div class="logo-area">
+                    <img src="images/logo.png" alt="Logo" class="logo" id="logo-img">
+                    <h2>Русско-Турецко-Черкесский словарь</h2>
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn btn-primary" id="btn-new-user">Я новый пользователь</button>
+                    <button class="btn btn-outline" id="btn-login">Вход</button>
+                    <button class="btn btn-text" id="btn-about">О разработчике</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 2: РЕГИСТРАЦИЯ -->
+        <div class="screen hidden" id="screen-register">
+            <div class="screen-content">
+                <h2>Добро пожаловать!</h2>
+                <input type="text" id="reg-name" placeholder="ИМЯ" class="input-field">
+                <input type="number" id="reg-age" placeholder="Возраст" class="input-field">
+                <input type="email" id="reg-email" placeholder="Почтовый адрес" class="input-field">
+                <input type="password" id="reg-password" placeholder="Пароль" class="input-field">
+                <button class="btn btn-primary" id="btn-register-submit">Зарегистрироваться</button>
+                <button class="btn btn-text" id="btn-back-to-auth">Назад</button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 3: ВХОД (ЛОГИН) -->
+        <div class="screen hidden" id="screen-login">
+            <div class="screen-content">
+                <h2>Добро пожаловать!</h2>
+                <input type="email" id="login-email" placeholder="Почтовый адрес" class="input-field">
+                <input type="password" id="login-password" placeholder="Пароль" class="input-field">
+                <button class="btn btn-primary" id="btn-login-submit">Войти</button>
+                <button class="btn btn-text" id="btn-back-to-auth-from-login">Назад</button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 4: ГЛАВНЫЙ (ПОИСК + КНОПКИ) -->
+        <div class="screen hidden" id="screen-main">
+            <div class="screen-content">
+                <div class="header">
+                    <h2>Русско-Турецко-Черкесский словарь</h2>
+                    <button id="btn-logout" class="logout-btn">Выйти</button>
+                </div>
+                <div class="search-area">
+                    <input type="text" id="search-input" placeholder="Найти слово..." class="input-field search-input">
+                    <div id="search-suggestions" class="suggestions-box hidden"></div>
+                </div>
+                <div class="main-buttons">
+                    <button class="btn btn-secondary" id="btn-suggest-word">Предложить слово</button>
+                    <button class="btn btn-secondary" id="btn-facts">Интересные факты</button>
+                </div>
+                <div class="direction-buttons">
+                    <h3>Направление перевода:</h3>
+                    <div class="direction-row">
+                        <button class="dir-btn" data-dir="ru-tr">Русский → Турецкий</button>
+                        <button class="dir-btn" data-dir="tr-ru">Турецкий → Русский</button>
+                    </div>
+                    <div class="direction-row">
+                        <button class="dir-btn" data-dir="ru-cir">Русский → Черкесский</button>
+                        <button class="dir-btn" data-dir="cir-ru">Черкесский → Русский</button>
+                    </div>
+                    <div class="direction-row">
+                        <button class="dir-btn" data-dir="tr-cir">Турецкий → Черкесский</button>
+                        <button class="dir-btn" data-dir="cir-tr">Черкесский → Турецкий</button>
+                    </div>
+                </div>
+                <div id="search-result" class="result-card hidden"></div>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 11: ВЫБОР СТРАНЫ (ДЛЯ ПЕРЕХОДА К СЛОВАМ) -->
+        <div class="screen hidden" id="screen-countries">
+            <div class="screen-content">
+                <h2>Выберите страну</h2>
+                <button class="country-btn" data-country="russia">Россия</button>
+                <button class="country-btn" data-country="turkey">Турция</button>
+                <button class="country-btn" data-country="circassia">Черкессия</button>
+                <button class="btn btn-text" id="btn-back-to-main-from-countries">Назад</button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 12: ИНФО О СТРАНЕ -->
+        <div class="screen hidden" id="screen-country-info">
+            <div class="screen-content">
+                <h2 id="country-title">Российская Федерация</h2>
+                <div id="country-description" class="info-text">Здесь будет описание...</div>
+                <button class="btn btn-text" id="btn-back-to-countries">Назад</button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 10: ВВОД СЛОВА (ДЛЯ ПРЕДЛОЖЕНИЯ НОВЫХ СЛОВ) -->
+        <div class="screen hidden" id="screen-suggest-word">
+            <div class="screen-content">
+                <h2>Предложить слово</h2>
+                <input type="text" id="suggest-ru" placeholder="Слово на русском" class="input-field">
+                <input type="text" id="uggest-tr" placeholder="Слово на турецком" class="input-field">
+                <input type="text" id="suggest-cir" placeholder="Слово на черкесском" class="input-field">
+                <button class="btn btn-primary" id="btn-send-suggestion">Отправить предложение</button>
+                <button class="btn btn-text" id="btn-back-to-main-from-suggest">Назад</button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН: ИНТЕРЕСНЫЕ ФАКТЫ -->
+        <div class="screen hidden" id="screen-facts">
+            <div class="screen-content">
+                <h2>Интересные факты</h2>
+                <div id="facts-content" class="facts-text">
+                    <p>Черкесский язык (адыгэбзэ) входит в абхазо-адыгскую группу кавказских языков.</p>
+                    <p>В турецком языке более 80 000 слов имеет арабское или персидское происхождение.</p>
+                    <p>Русский язык использует кириллицу, турецкий — латиницу, черкесский — кириллицу с дополнительными символами.</p>
+                </div>
+                <button class="btn btn-text" id="btn-back-to-main-from-facts">Назад</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
